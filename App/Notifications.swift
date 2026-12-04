@@ -48,7 +48,7 @@ struct RitimError: LocalizedError {
         let desired = slots.map { minute, mode -> UNNotificationRequest in
             let note = mode == "check"
                 ? content("Son \(delta) dakikan nasıl geçti?", "Dokunup zamanını günlüğüne ekle.", mode: mode, minutes: delta)
-                : content("Günün raporu", "Bugünkü alışkanlıklarını ve odak süreni gözden geçir.", mode: mode)
+                : content("Günün savaşı", "Görevlerine bak: canavarı yenmek için kaç vuruşun kaldı?", mode: mode)
             let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: minute/60, minute: minute%60), repeats: true)
             return .init(identifier: "ritim.daily.\(mode).\(minute)", content: note, trigger: trigger)
         }

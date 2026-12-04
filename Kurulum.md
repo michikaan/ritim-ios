@@ -6,7 +6,7 @@ Proje iki biçimde derlenebilir:
 
 | Sürüm | İçerik | Ne zaman? |
 | --- | --- | --- |
-| **Ritim Lite** | Alışkanlıklar, ev işleri, odak, zaman günlüğü, Bir an dur, raporlar, Fener Adası, bildirimler, yedekleme | Hemen |
+| **Ritim Lite** | Alışkanlıklar, günlük canavar savaşı, ev işleri, zaman günlüğü, Bir an dur, raporlar, bildirimler, yedekleme | Hemen |
 | **Ritim (tam)** | Lite'taki her şey ve Ekran Süresi eşik uyarıları ile kullanım raporu | Apple, Family Controls dağıtım iznini onayladıktan sonra |
 
 Bu işlemler bitene kadar Ritim'i hemen kullanmak istersen aşağıdaki **0. adım** ile web sürümünü ana ekrana ekleyebilirsin.
@@ -95,10 +95,14 @@ Ekran Süresi API'si TestFlight'ta yalnızca Apple'ın **Family Controls (Distri
 
 ## Bu sürümdeki değişiklikler
 
-- **Ev işleri sekmesi.** "Haftada 1 kez çarşafları değiştir" ya da "Ayda 2 kez banyoyu temizle" gibi işler eklenebilir. + düğmesi işi bugün için kaydeder. Haftalık sayaç pazartesi, aylık sayaç ayın ilk günü sıfırlanır. Bugün ekranındaki **Sıradaki işler** kartında, dönemin bitmesine az kalmış ve çok işi kalmış olanlar en üstte görünür. Her iş 5 ışık getirir (günde en çok 20). İş eklenmişse günlük görevlerden biri "Bir ev işini bitir" olabilir.
-- **"Günü kapat / Yarına not bırak" kaldırıldı.** Odak ekranı artık en son kullandığın ilk adımı önerir. Eski akşam notların raporlardaki günlük ayrıntılarda görünmeye devam eder.
+- **Cyberpunk arayüz.** Koyu neon tema, sistem fontu ve teknik mono rakamlar; yeni uygulama simgesi. Arayüz baştan yazıldı; veri biçimi eskisiyle uyumlu, kayıtlar korunur.
+- **Günlük canavar savaşı** (ada oyununun yerine). Günün alışkanlıklarının ~%80'ini yaparsan (5'te 4, 4'te 3, 3'te 2) canavar çöker ve ertesi gün bir sonraki bölüme geçersin; her 5. bölüm boss. Yapılan her alışkanlık bir büyü olarak vurur; "başaramadım" dediğinde canavar sana vurur. Kaybedersen ya da günü hiç açmazsan 1. bölüme dönersin, rekor saklanır. Azaltma alışkanlıkları gün temiz biterse gece yarısı vuruş sayılır. Savaş kartı ekranda değilken vuruşlar üstte kısa bir şeritte görünür.
+- **"Bugün başaramadım".** Her alışkanlıkta ✗ düğmesi var. Azaltmak istediğin alışkanlıklarda (ör. dışarıdan yemek söyleme) yalnızca kaydığında ✗'e basman yeterli.
+- **Seri ve başarı raporu.** Her alışkanlıkta seri (azaltmada "temiz gün"), en iyi seri ve son 30 gün başarı yüzdesi. Raporlar'da gün/hafta/ay için alışkanlık başına yüzde ve gün gün kareler, savaş günlüğü.
+- **Kaldırılanlar:** Odak sayacı, Fener Adası/ışık/sandık sistemi ve "Günü kapat / Yarına not bırak". Eski akşam notların raporların günlük ayrıntılarında görünmeye devam eder.
+- **Ev işleri sekmesi.** "Haftada 1 kez çarşafları değiştir" gibi işler; haftalık sayaç pazartesi, aylık sayaç ayın başında sıfırlanır; Bugün ekranında en acil işler en üstte.
 
-- **Fener Adası 2.0.** Kayıtların *ışık* kazandırır (kurallar eskisiyle aynı). Işığı harcayarak kamp ateşi, çadır, iskele, bostan, kulübe, kayık, değirmen, fener ve gözlemevini sırayla kurarsın. Ada piksel çizimle büyür. Her gün üç görev çıkar; üçü bitince açılan sandık 5–20 bonus ışık ve %40 olasılıkla bir kıyı koleksiyonu parçası verir (inci nadirdir). Fener kurulduktan sonra aktif geçen gecelerde yanar. Ağaç ve çiçekle süsleme yapılabilir. Ünvanlar kurduğun yapı sayısına göre açılır.
+
 - **Web modu.** iPhone uygulaması dışında açıldığında günlük Safari'de saklanır, yedek indirilebilir ve ana ekran simgesi gösterilir.
 
 - **Ekran Süresi rapor uzantısı düzeltildi.** Uzantı artık Apple'ın istediği ExtensionKit biçiminde (`Extensions/` klasörü, `EXAppExtensionAttributes`) paketleniyor. Eski biçimde iOS raporu bulamıyor ve ekran boş kalıyordu.

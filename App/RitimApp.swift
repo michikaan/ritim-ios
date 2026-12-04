@@ -59,13 +59,14 @@ struct RitimHome: View {
     @State private var panel: Panel?
     var body: some View {
         JournalView(panel: $panel, inbox: inbox)
-            .background(Color(red: 0.98, green: 0.976, blue: 0.96))
+            .background(Color(red: 0.027, green: 0.027, blue: 0.051).ignoresSafeArea())
+            .preferredColorScheme(.dark)
             .sheet(item: $panel) { current in
                 NavigationStack {
                     panelContent(current)
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Kapat") { panel = nil } } }
                 }
-                .tint(Color(red: 0.14, green: 0.35, blue: 0.26))
+                .tint(Color(red: 0.0, green: 0.94, blue: 1.0))
             }
     }
 
