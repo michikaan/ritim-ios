@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"E0C46FC9C6960273B8657C66" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "App/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"5935DF3455E488AA3E6C7DC1" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/JournalView.swift";
+			"sourceTree" = "<group>";
+		};
+		"5D94E39A7D2B5A745A88C030" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/Notifications.swift";
+			"sourceTree" = "<group>";
+		};
+		"369FD41437DB16FE201BCC91" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/RitimApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"419091BC8CF8963261B7243B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/ScreenTime.swift";
+			"sourceTree" = "<group>";
+		};
+		"8CBAA1287F92FE2353A3745C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.html";
+			"path" = "App/journal.html";
+			"sourceTree" = "<group>";
+		};
+		"8F195C031F102E11357DBF6C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Monitor/ActivityMonitor.swift";
+			"sourceTree" = "<group>";
+		};
+		"E569330708704407C9A5A3F9" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Monitor/Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"1A76D729FDBE3DFDC345EDA2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Report/Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"644624C54592DE131952D13A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Report/UsageReport.swift";
+			"sourceTree" = "<group>";
+		};
+		"18957ACDF1334BF4DECBA102" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "Shared/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"61714692A992A2689DEE9722" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Shared/ReportContext.swift";
+			"sourceTree" = "<group>";
+		};
+		"83B4EFD6D1D3D9CC36D79261" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "Shared/Ritim.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"77F2BD5BD47ABBE0D477A508" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "Ritim.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"D0A007808B70BD47A2C026D4" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = 0;
+			"path" = "RitimMonitor.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"1062B51A1CE04BC60D0D7625" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = 0;
+			"path" = "RitimReport.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"FBDC4F23F93125BBEEAE800C" = {
+			"isa" = "PBXGroup";
+			"children" = ("77F2BD5BD47ABBE0D477A508", "D0A007808B70BD47A2C026D4", "1062B51A1CE04BC60D0D7625");
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"B28B7AF69320201D1CF206EB" = {
+			"isa" = "PBXGroup";
+			"children" = ("E0C46FC9C6960273B8657C66", "5935DF3455E488AA3E6C7DC1", "5D94E39A7D2B5A745A88C030", "369FD41437DB16FE201BCC91", "419091BC8CF8963261B7243B", "8CBAA1287F92FE2353A3745C", "8F195C031F102E11357DBF6C", "E569330708704407C9A5A3F9", "1A76D729FDBE3DFDC345EDA2", "644624C54592DE131952D13A", "18957ACDF1334BF4DECBA102", "61714692A992A2689DEE9722", "83B4EFD6D1D3D9CC36D79261", "FBDC4F23F93125BBEEAE800C");
+			"sourceTree" = "<group>";
+		};
+		"89E1FD6268CC0F221A2BE178" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.4";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"RITIM_BUNDLE_PREFIX" = "com.example.ritim";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"E6DE6C99132752C914FEF632" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.4";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"RITIM_BUNDLE_PREFIX" = "com.example.ritim";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"VALIDATE_PRODUCT" = "YES";
+			};
+		};
+		"A411248851BA55258DE27FCE" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("89E1FD6268CC0F221A2BE178", "E6DE6C99132752C914FEF632");
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"5E0DA4F46369C9C15CBBB2CE" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "369FD41437DB16FE201BCC91";
+		};
+		"3593DEC8286AE7AB92921F06" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "419091BC8CF8963261B7243B";
+		};
+		"9B4F03DF676594819768C518" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5D94E39A7D2B5A745A88C030";
+		};
+		"824B7CEE54819613C3281AC8" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5935DF3455E488AA3E6C7DC1";
+		};
+		"CF49667DE7489AF2C0E2020E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "61714692A992A2689DEE9722";
+		};
+		"421F913B30FB7D45977D401D" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("5E0DA4F46369C9C15CBBB2CE", "3593DEC8286AE7AB92921F06", "9B4F03DF676594819768C518", "824B7CEE54819613C3281AC8", "CF49667DE7489AF2C0E2020E");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A45515173C3759B45751FF17" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"5F617448D593FA605925EB36" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8CBAA1287F92FE2353A3745C";
+		};
+		"BE409466C5CA93FBAD4B4A0B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E0C46FC9C6960273B8657C66";
+		};
+		"D357953D1E83654B08D87E06" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "18957ACDF1334BF4DECBA102";
+		};
+		"D80DB326DC87F0FC9DD25741" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("5F617448D593FA605925EB36", "BE409466C5CA93FBAD4B4A0B", "D357953D1E83654B08D87E06");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"4F06168755DAE5CD17EB82EC" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "FE7654349F7827EA528EACD5";
+			"remoteInfo" = "RitimMonitor";
+		};
+		"CEEEC137712E015303267981" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "FE7654349F7827EA528EACD5";
+			"targetProxy" = "4F06168755DAE5CD17EB82EC";
+		};
+		"38867424D7E272FC8C985473" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D0A007808B70BD47A2C026D4";
+			"settings" = {
+				"ATTRIBUTES" = ("RemoveHeadersOnCopy");
+			};
+		};
+		"FBB4AF1026BA155F6DA5985B" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "754479965000BF9D4108BCBB";
+			"remoteInfo" = "RitimReport";
+		};
+		"50706489215D7C9B464F1BCA" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "754479965000BF9D4108BCBB";
+			"targetProxy" = "FBB4AF1026BA155F6DA5985B";
+		};
+		"16C119EEFDFFF22C40F5ACB5" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "1062B51A1CE04BC60D0D7625";
+			"settings" = {
+				"ATTRIBUTES" = ("RemoveHeadersOnCopy");
+			};
+		};
+		"5F693D32C4295E1D2042679B" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("38867424D7E272FC8C985473", "16C119EEFDFFF22C40F5ACB5");
+			"runOnlyForDeploymentPostprocessing" = 0;
+			"dstPath" = "";
+			"dstSubfolderSpec" = 13;
+			"name" = "Embed App Extensions";
+		};
+		"DCB45D6B78797EE92E3B9927" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX)";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks");
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Ritim";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
+			};
+		};
+		"4A3FFFFB3E966745171C5CB7" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX)";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks");
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Ritim";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait";
+			};
+		};
+		"7BCB6E1BFD5905A8ED22FADA" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("DCB45D6B78797EE92E3B9927", "4A3FFFFB3E966745171C5CB7");
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"72C2F468837117A7219912F0" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "7BCB6E1BFD5905A8ED22FADA";
+			"buildPhases" = ("421F913B30FB7D45977D401D", "A45515173C3759B45751FF17", "D80DB326DC87F0FC9DD25741", "5F693D32C4295E1D2042679B");
+			"buildRules" = ();
+			"dependencies" = ("CEEEC137712E015303267981", "50706489215D7C9B464F1BCA");
+			"name" = "Ritim";
+			"productName" = "Ritim";
+			"productReference" = "77F2BD5BD47ABBE0D477A508";
+			"productType" = "com.apple.product-type.application";
+		};
+		"3E43B4FB75B481B6CF92E0D0" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8F195C031F102E11357DBF6C";
+		};
+		"8142EC0E75A0BDDABCF62FD6" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("3E43B4FB75B481B6CF92E0D0");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"C1528860681F3D028D131E82" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"D17434890FE3101CB8FA99EF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "18957ACDF1334BF4DECBA102";
+		};
+		"8A173843839DD4FF65643389" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("D17434890FE3101CB8FA99EF");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"4F4854788BD9F131ADE14E4D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX).monitor";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				"INFOPLIST_FILE" = "Monitor/Info.plist";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+		};
+		"DAEA37020B032C59FC8E5AB7" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX).monitor";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				"INFOPLIST_FILE" = "Monitor/Info.plist";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+		};
+		"5A7970CFF50CB4DB982B8B63" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("4F4854788BD9F131ADE14E4D", "DAEA37020B032C59FC8E5AB7");
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"FE7654349F7827EA528EACD5" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "5A7970CFF50CB4DB982B8B63";
+			"buildPhases" = ("8142EC0E75A0BDDABCF62FD6", "C1528860681F3D028D131E82", "8A173843839DD4FF65643389");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "RitimMonitor";
+			"productName" = "RitimMonitor";
+			"productReference" = "D0A007808B70BD47A2C026D4";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"04DD1C76325BF4844AD51292" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "644624C54592DE131952D13A";
+		};
+		"5AB0ADC0358517022002B838" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "61714692A992A2689DEE9722";
+		};
+		"D21E02B630F8C6CE03B25172" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("04DD1C76325BF4844AD51292", "5AB0ADC0358517022002B838");
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"7E415C0D2E2B0442A40C4DE7" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"4BA324DAEB45E845C730A5D7" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"533B876D6FD3EEE3B24A5197" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX).report";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				"INFOPLIST_FILE" = "Report/Info.plist";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+		};
+		"B80E8908BABDAD58316ECC0C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(RITIM_BUNDLE_PREFIX).report";
+				"CODE_SIGN_ENTITLEMENTS" = "Shared/Ritim.entitlements";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				"INFOPLIST_FILE" = "Report/Info.plist";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+			};
+		};
+		"14DA66C8FC136E42FCED2430" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("533B876D6FD3EEE3B24A5197", "B80E8908BABDAD58316ECC0C");
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"754479965000BF9D4108BCBB" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "14DA66C8FC136E42FCED2430";
+			"buildPhases" = ("D21E02B630F8C6CE03B25172", "7E415C0D2E2B0442A40C4DE7", "4BA324DAEB45E845C730A5D7");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "RitimReport";
+			"productName" = "RitimReport";
+			"productReference" = "1062B51A1CE04BC60D0D7625";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+				"TargetAttributes" = {
+					"72C2F468837117A7219912F0" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+					"FE7654349F7827EA528EACD5" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+					"754479965000BF9D4108BCBB" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+				};
+			};
+			"buildConfigurationList" = "A411248851BA55258DE27FCE";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "tr";
+			"knownRegions" = ("tr", "Base");
+			"hasScannedForEncodings" = 0;
+			"mainGroup" = "B28B7AF69320201D1CF206EB";
+			"productRefGroup" = "FBDC4F23F93125BBEEAE800C";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("72C2F468837117A7219912F0", "FE7654349F7827EA528EACD5", "754479965000BF9D4108BCBB");
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}
