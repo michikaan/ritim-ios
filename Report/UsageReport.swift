@@ -1,4 +1,5 @@
 import SwiftUI
+import ExtensionKit
 import DeviceActivity
 import FamilyControls
 import ManagedSettings
