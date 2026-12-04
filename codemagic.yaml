@@ -29,7 +29,9 @@ definitions:
   testflight: &testflight
     app_store_connect:
       auth: integration
-      submit_to_testflight: true
+      # Yalnızca yükler. İç test kullanıcıları (Ben grubu) derlemeyi incelemesiz alır;
+      # dış test incelemesi (submit_to_testflight) iletişim bilgisi istediği için kapalı.
+      submit_to_testflight: false
 
 workflows:
   ritim-ios-compile:
