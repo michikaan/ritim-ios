@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WebKit
 
 struct JournalView: UIViewRepresentable {
@@ -50,7 +51,12 @@ struct JournalView: UIViewRepresentable {
                     raw = String(decoding: d, as: UTF8.self)
                 } catch { readFailed = true }
             }
-            return .init(source: "window.ritimSeed=\(raw);window.ritimReadFailed=\(readFailed);",
+            #if RITIM_LITE
+            let screenTime = false
+            #else
+            let screenTime = true
+            #endif
+            return .init(source: "window.ritimSeed=\(raw);window.ritimReadFailed=\(readFailed);window.ritimScreenTime=\(screenTime);",
                          injectionTime: .atDocumentStart, forMainFrameOnly: true)
         }
         func webViewWebContentProcessDidTerminate(_ web: WKWebView) {
@@ -64,7 +70,11 @@ struct JournalView: UIViewRepresentable {
             guard ready, let n = parent.inbox.notice, n.id != sending else { return }
             sending = n.id
             Task { @MainActor in
-                if n.mode == "screen" { parent.panel = .rules } else {
+                if n.mode == "screen" {
+                    #if !RITIM_LITE
+                    parent.panel = .rules
+                    #endif
+                } else {
                     parent.panel = nil
                     let args: [String: Any] = ["mode":n.mode,"end":n.end.timeIntervalSince1970*1000,"delta":n.minutes]
                     _ = try? await web.callAsyncJavaScript("window.openRitimNotice(mode,end,delta)", arguments: args, in: nil, contentWorld: .page)
@@ -78,6 +88,14 @@ struct JournalView: UIViewRepresentable {
             let local = url?.isFileURL == true && url?.standardizedFileURL.path == page?.standardizedFileURL.path
             let guide = action.targetFrame?.isMainFrame == false && url?.scheme == "about"
             decisionHandler(local || guide ? .allow : .cancel)
+        }
+        private func share(_ url: URL, from web: WKWebView) throws {
+            var host = web.window?.rootViewController
+            while let next = host?.presentedViewController { host = next }
+            guard let host else { throw RitimError("Paylaşım ekranı açılamadı.") }
+            let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+            sheet.popoverPresentationController?.sourceView = web
+            host.present(sheet, animated: true)
         }
         func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage,
                                    replyHandler: @escaping (Any?, String?) -> Void) {
@@ -102,11 +120,23 @@ struct JournalView: UIViewRepresentable {
                             else { throw RitimError("Saatler eksik.") }
                         } catch { replyHandler(nil,error.localizedDescription) }
                     }
+                #if !RITIM_LITE
                 case "screen": parent.panel = .rules; replyHandler(true,nil)
                 case "report":
                     guard let p = payload["data"] as? [String:Any], let a = p["start"] as? Double, let b = p["end"] as? Double,
                           a.isFinite, b.isFinite, b > a, b-a < 33*86400 else { throw RitimError("Rapor dönemi geçersiz.") }
                     parent.panel = .report(.init(start: Date(timeIntervalSince1970: a),end: Date(timeIntervalSince1970: b)))
+                    replyHandler(true,nil)
+                #endif
+                case "export":
+                    guard let p = payload["data"] as? [String:Any], let json = p["json"] as? String,
+                          let name = p["name"] as? String, name.hasPrefix("ritim-yedek-"), name.hasSuffix(".json"),
+                          !name.contains("/"), let web = message.webView else { throw RitimError("Yedek hazırlanamadı.") }
+                    let data = Data(json.utf8)
+                    _ = try validated(data)
+                    let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+                    try data.write(to: url, options: .atomic)
+                    try share(url, from: web)
                     replyHandler(true,nil)
                 default: throw RitimError("İşlem tanınmadı.")
                 }

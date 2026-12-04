@@ -1,3 +1,5 @@
+// Ritim Lite derlemesinde (RITIM_LITE) Ekran Süresi kodu derlenmez.
+#if !RITIM_LITE
 import SwiftUI
 import DeviceActivity
 import FamilyControls
@@ -160,3 +162,4 @@ struct ScreenReport: View {
         .navigationDestination(isPresented: $settings) { RuleEditor(store: store) }
     }
 }
+#endif

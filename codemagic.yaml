@@ -1,17 +1,107 @@
+# Ritim — Codemagic iş akışları (Mac gerekmez)
+#
+#   ritim-ios-compile      İmzasız derleme kontrolü: tam sürüm + Lite. Hesap bağlantısı gerektirmez.
+#   ritim-lite-testflight  Ekran Süresi olmadan imzalı derleme → TestFlight. Hemen kullanılabilir.
+#   ritim-full-testflight  Ekran Süresi dahil → TestFlight. Apple'ın Family Controls (Distribution)
+#                          onayı üç kimlik için de geldikten sonra çalıştır.
+#
+# Lite ve tam sürüm aynı paket kimliğini kullanır (com.michikaan.ritim). Tam sürüme
+# geçtiğinde iPhone'daki uygulama güncellenir ve günlüğün yerinde kalır.
+#
+# Kurulum adımları için Kurulum.md dosyasına bak. "Ritim ASC", Codemagic'te
+# Team settings → Integrations → Developer Portal altında verdiğin API anahtarının adıdır.
+
+definitions:
+  build_number: &build_number
+    name: Derleme numarasını ayarla
+    script: |
+      # TestFlight her yüklemede daha büyük bir numara ister. Tarih-saat her zaman artar.
+      echo "RITIM_BUILD=$(date -u +%y%m%d%H%M)" >> $CM_ENV
+  signed_build: &signed_build
+    name: İmzalı IPA derle
+    script: |
+      set -euo pipefail
+      xcode-project use-profiles
+      xcode-project build-ipa \
+        --project Ritim.xcodeproj \
+        --scheme Ritim \
+        --archive-xcargs "CURRENT_PROJECT_VERSION=$RITIM_BUILD"
+  testflight: &testflight
+    app_store_connect:
+      auth: integration
+      submit_to_testflight: true
+
 workflows:
   ritim-ios-compile:
     name: Ritim iOS compile check
     instance_type: mac_mini_m2
-    max_build_duration: 20
+    max_build_duration: 30
     environment:
       xcode: latest
     scripts:
-      - name: Compile Ritim and both Screen Time extensions
+      - name: Tam sürümü ve iki Ekran Süresi uzantısını derle
         script: |
           set -euo pipefail
           xcodebuild -project Ritim.xcodeproj -scheme Ritim \
-            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build/DerivedData -resultBundlePath build/Ritim.xcresult \
-            CODE_SIGNING_ALLOWED=NO build | tee build-xcode.log
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO build | tee build-full.log
+          APP=build/DerivedData/Build/Products/Release-iphoneos/Ritim.app
+          test -d "$APP/PlugIns/RitimMonitor.appex" || { echo "RitimMonitor gömülmedi"; exit 1; }
+          test -d "$APP/Extensions/RitimReport.appex" || { echo "RitimReport Extensions klasöründe değil"; exit 1; }
+          echo "Uzantılar doğru yerde."
+      - name: Lite sürümü derle
+        script: |
+          set -euo pipefail
+          cp Ritim.xcodeproj/project.pbxproj /tmp/full.pbxproj
+          python3 scripts/make_lite.py
+          xcodebuild -project Ritim.xcodeproj -scheme Ritim \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedDataLite \
+            CODE_SIGNING_ALLOWED=NO build | tee build-lite.log
+          cp /tmp/full.pbxproj Ritim.xcodeproj/project.pbxproj
     artifacts:
-      - build-xcode.log
+      - build-*.log
+
+  ritim-lite-testflight:
+    name: Ritim Lite → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: Ritim ASC
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.michikaan.ritim
+    scripts:
+      - name: Lite projesini hazırla
+        script: python3 scripts/make_lite.py
+      - *build_number
+      - *signed_build
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      <<: *testflight
+
+  ritim-full-testflight:
+    name: Ritim (Ekran Süresi) → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: Ritim ASC
+    environment:
+      xcode: latest
+      ios_signing:
+        # com.michikaan.ritim.monitor ve com.michikaan.ritim.report profilleri de otomatik eşleşir.
+        distribution_type: app_store
+        bundle_identifier: com.michikaan.ritim
+    scripts:
+      - *build_number
+      - *signed_build
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      <<: *testflight

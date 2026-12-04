@@ -52,7 +52,9 @@ enum Panel: Identifiable {
 }
 
 struct RitimHome: View {
+    #if !RITIM_LITE
     @StateObject private var rules = RuleStore()
+    #endif
     @ObservedObject private var inbox = Inbox.shared
     @State private var panel: Panel?
     var body: some View {
@@ -60,15 +62,22 @@ struct RitimHome: View {
             .background(Color(red: 0.98, green: 0.976, blue: 0.96))
             .sheet(item: $panel) { current in
                 NavigationStack {
-                    Group {
-                        switch current {
-                        case .rules: RuleEditor(store: rules)
-                        case .report(let period): ScreenReport(store: rules, period: period)
-                        }
-                    }
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Kapat") { panel = nil } } }
+                    panelContent(current)
+                        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Kapat") { panel = nil } } }
                 }
                 .tint(Color(red: 0.14, green: 0.35, blue: 0.26))
             }
+    }
+
+    @ViewBuilder private func panelContent(_ current: Panel) -> some View {
+        #if RITIM_LITE
+        Text("Ekran Süresi bu sürümde yer almıyor.")
+            .padding()
+        #else
+        switch current {
+        case .rules: RuleEditor(store: rules)
+        case .report(let period): ScreenReport(store: rules, period: period)
+        }
+        #endif
     }
 }
