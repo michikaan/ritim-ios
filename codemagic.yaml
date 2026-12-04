@@ -1,0 +1,17 @@
+workflows:
+  ritim-ios-compile:
+    name: Ritim iOS compile check
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: latest
+    scripts:
+      - name: Compile Ritim and both Screen Time extensions
+        script: |
+          set -euo pipefail
+          xcodebuild -project Ritim.xcodeproj -scheme Ritim \
+            -configuration Debug -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData -resultBundlePath build/Ritim.xcresult \
+            CODE_SIGNING_ALLOWED=NO build | tee build-xcode.log
+    artifacts:
+      - build-xcode.log
