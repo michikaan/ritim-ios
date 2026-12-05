@@ -107,3 +107,39 @@ workflows:
       - /tmp/xcodebuild_logs/*.log
     publishing:
       <<: *testflight
+
+  ritim-lite-adhoc:
+    # TestFlight'sız kurulum. iPhone'u kaydeder, Ad Hoc profil oluşturur ve IPA üretir.
+    # IPA, GitHub Pages'teki kurulum sayfasından (install/) Safari ile kurulur.
+    name: Ritim Lite → Ad Hoc IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: Ritim ASC
+    environment:
+      xcode: latest
+      ios_signing:
+        # Apple Distribution sertifikasını anahtar zincirine yükler. Ad Hoc profili aynı
+        # sertifikayla aşağıdaki betikte oluşturulur.
+        distribution_type: app_store
+        bundle_identifier: com.michikaan.ritim
+      vars:
+        RITIM_UDIDS: "00008120-001855541E46601E"
+    scripts:
+      - name: Lite projesini hazırla
+        script: python3 scripts/make_lite.py
+      - name: Cihazı kaydet ve Ad Hoc profil oluştur
+        script: bash scripts/adhoc_profile.sh
+      - *build_number
+      - name: Ad Hoc IPA derle
+        script: |
+          set -euo pipefail
+          xcode-project use-profiles --profile "$HOME/adhoc_profiles/*.mobileprovision" --archive-method ad-hoc
+          xcode-project build-ipa \
+            --project Ritim.xcodeproj \
+            --scheme Ritim \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$RITIM_BUILD"
+          ls -la build/ios/ipa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
