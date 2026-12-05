@@ -135,10 +135,16 @@ workflows:
         script: |
           set -euo pipefail
           xcode-project use-profiles --profile "$HOME/adhoc_profiles/*.mobileprovision" --archive-method ad-hoc
-          xcode-project build-ipa \
+          if ! xcode-project build-ipa \
             --project Ritim.xcodeproj \
             --scheme Ritim \
-            --archive-xcargs "CURRENT_PROJECT_VERSION=$RITIM_BUILD"
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$RITIM_BUILD"; then
+            echo "===== xcodebuild hataları ====="
+            grep -h -E "error:|warning: .*(provision|sign|entitle)|Provisioning|requires a provisioning" /tmp/xcodebuild_logs/*.log | sort -u | head -60 || true
+            echo "===== log sonu ====="
+            tail -n 40 /tmp/xcodebuild_logs/*.log || true
+            exit 1
+          fi
           ls -la build/ios/ipa
     artifacts:
       - build/ios/ipa/*.ipa
