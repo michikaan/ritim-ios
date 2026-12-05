@@ -37,3 +37,12 @@ app-store-connect profiles create "$BUNDLE_RES" \
   --save
 
 ls -la "$PROFILES_DIR"
+
+# Xcode profili yalnızca kendi klasörlerinde arar: UUID adıyla iki klasöre de kur.
+for P in "$PROFILES_DIR"/*.mobileprovision; do
+  UUID=$(security cms -D -i "$P" | plutil -extract UUID raw -o - -)
+  for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+    mkdir -p "$D"; cp "$P" "$D/$UUID.mobileprovision"
+  done
+  echo "Kuruldu: $UUID"
+done
